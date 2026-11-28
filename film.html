@@ -60,25 +60,6 @@ body.scrolled [data-name-link]{cursor:pointer!important}
 [data-hero-switch]:hover{transform:scale(1.055) translateY(-2px);background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.62)!important}
 }
 [data-hero-switch]:active{transform:scale(.98)}
-@keyframes noteIn{from{opacity:0;visibility:visible;transform:translateY(22px) scale(.97)}to{opacity:1;visibility:visible;transform:none}}
-[data-note]{box-sizing:border-box;position:fixed;right:22px;bottom:22px;width:340px;max-width:calc(100vw - 32px);z-index:90;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;box-shadow:0 18px 50px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translateY(22px);animation:noteIn .6s cubic-bezier(.16,.8,.3,1) 1.6s forwards}
-[data-note].note-off{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .3s ease}
-[data-note].note-on{opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important;transition:opacity .3s ease}
-[data-note-launch]{position:fixed;right:22px;bottom:22px;z-index:89;width:46px;height:46px;padding:0;border:none;border-radius:50%;background:linear-gradient(135deg,#f0568f,#8b6bf2);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:scale(.7);transition:opacity .3s ease,transform .3s cubic-bezier(.16,.8,.3,1),visibility 0s linear .3s}
-body.note-dismissed [data-note-launch]{opacity:1;visibility:visible;transform:none;transition-delay:0s}
-[data-note-launch]:hover{transform:scale(1.09)}
-@media (max-width:760px){[data-note-launch]{right:18px;bottom:78px}}
-[data-note-head]{display:flex;align-items:flex-start;gap:11px}
-[data-note-icon]{flex:0 0 auto;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f0568f,#8b6bf2);color:#fff}
-[data-note-title]{font:600 14px/1.3 var(--font);color:var(--ink);margin-bottom:5px}
-[data-note-body]{font:400 13px/1.55 var(--font);color:var(--dim)}
-[data-note-cta]{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:14px;padding:10px 14px;border-radius:9px;background:var(--acc);color:var(--accInk)!important;font:600 12px/1 var(--mono);letter-spacing:.06em;transition:transform .18s ease,filter .18s ease}
-[data-note-cta]:hover{transform:translateY(-1px);filter:brightness(1.08)}
-[data-note-x]{position:absolute;top:9px;right:9px;width:26px;height:26px;padding:0;border:none;border-radius:50%;background:transparent;color:var(--meta);font:400 15px/1 var(--font);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:color .18s ease,background .18s ease}
-[data-note-x]:hover{color:var(--ink);background:var(--s1)}
-body.note-open [data-scrolltop-btn]{opacity:0!important;pointer-events:none!important}
-@media (max-width:760px){[data-note]{left:16px;right:16px;bottom:16px;width:auto;max-width:none}}
-@media (prefers-reduced-motion:reduce){[data-note]{animation-duration:.01s;transform:none}}
 .sb-row{display:flex;align-items:center;gap:8px;margin-top:6px;padding:11px;border:1px solid transparent;border-radius:9px;font:400 12.5px/1.45 var(--mono);color:var(--meta);box-sizing:border-box}
 .sb-rail{display:grid;grid-template-columns:60px 1fr;gap:9px;align-items:center;margin-top:6px;padding:11px;border:1px solid var(--line2);border-radius:9px;background:rgba(255,255,255,.035);box-sizing:border-box;cursor:pointer;font:400 13px/1.35 var(--font);color:var(--meta);transition:background .18s ease,border-color .18s ease}
 .sb-rail:hover{background:rgba(139,107,242,.16);border-color:rgba(139,107,242,.45)}
@@ -575,18 +556,6 @@ body.sidebar-collapsed [data-sidebar-toggle] [data-sb-close]{display:none}
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accInk)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>
 </button>
 
-<div data-note="" role="dialog" aria-label="A quick note" aria-hidden="true">
-<button data-note-x="" onclick="closeNote()" aria-label="Dismiss">✕</button>
-<div data-note-head="">
-<span data-note-icon=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"></circle></svg></span>
-<div>
-<div data-note-title="">Hey, got a second? 👋</div>
-<div data-note-body="">I started an Instagram just to play with AI video creation, all made by me, purely for the fun of it.</div>
-</div>
-</div>
-<a data-note-cta="" href="https://www.instagram.com/ai_desaign?lqvp=bW9sMzhsbzduMmx0&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">@ai_desaign <span>→</span></a>
-</div>
-<button data-note-launch="" onclick="openNote()" aria-label="Show the note again" title="See my AI video account"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"></circle></svg></button>
 </div></x-dc>
 
 <script src="script.js?v=12"></script>
